@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>情绪宝贝奶刀乐 | 彩虹结界</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(45deg, 
+                #ff6b6b, #ffa726, #ffee58, #4cd964, 
+                #5ac8fa, #007aff, #9c27b0, #ff6b6b);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 25px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border: 5px solid;
+            border-image: linear-gradient(45deg, 
+                #ff6b6b, #ffa726, #ffee58, #4cd964, 
+                #5ac8fa, #007aff, #9c27b0) 1;
+        }
+        .rainbow-title {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, 
+                #ff6b6b, #ffa726, #ffee58, #4cd964, 
+                #5ac8fa, #007aff, #9c27b0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.05);
+            letter-spacing: 2px;
+        }
+        .tagline {
+            font-size: 1.4em;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+        .manifesto {
+            background: #f8f9ff;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 35px 0;
+            border-left: 8px solid #5ac8fa;
+            text-align: left;
+            box-shadow: inset 0 0 15px rgba(0, 122, 255, 0.1);
+        }
+        .manifesto p {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            line-height: 1.7;
+            color: #444;
+        }
+        .highlight {
+            background: linear-gradient(120deg, #ffdde1, #a6c1ff);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .input-area {
+            margin: 40px 0 30px;
+        }
+        input {
+            width: 80%;
+            padding: 20px;
+            font-size: 1.2em;
+            border: 3px solid #ccc;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: all 0.4s;
+            text-align: center;
+        }
+        input:focus {
+            outline: none;
+            border-color: #9c27b0;
+            box-shadow: 0 0 20px rgba(156, 39, 176, 0.5);
+            transform: scale(1.02);
+        }
+        button {
+            background: linear-gradient(45deg, #ff6b6b, #9c27b0);
+            color: white;
+            border: none;
+            padding: 20px 45px;
+            font-size: 1.4em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(156, 39, 176, 0.4);
+        }
+        button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(156, 39, 176, 0.6);
+            background: linear-gradient(45deg, #9c27b0, #ff6b6b);
+        }
+        #error {
+            margin-top: 25px;
+            min-height: 30px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .password-hint {
+            margin-top: 20px;
+            color: #007aff;
+            font-size: 1em;
+        }
+        .footer {
+            margin-top: 40px;
+            color: #888;
+            font-size: 0.9em;
+            border-top: 2px dashed #ddd;
+            padding-top: 20px;
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container floating">
+        <h1 class="rainbow-title">情绪宝贝奶刀乐</h1>
+        <div class="tagline">🌈 专业软饭 | 专业陪伴 | 情感树洞 | 随时回复 🌈</div>
+
+        <div class="manifesto">
+            <p><span class="highlight">你别管我说的对不对，已读乱回也叫回。</span></p>
+            <p><span class="highlight">情感宝贝奶刀乐</span>，一个没有感情，也没什么科技的脆弱宝贝。</p>
+            <p>只要展示出来这些字就可以。</p>
+        </div>
+
+        <div class="input-area">
+            <input 
+                type="password" 
+                id="password" 
+                placeholder="🎯 在此输入彩虹暗号，然后按回车..."
+                autocomplete="off"
+            />
+            <br>
+            <button onclick="checkPassword()">🚪 戳我进入彩虹结界 🚪</button>
+            <p class="password-hint">💡 暗号提示：是一句充满爱意的约定。</p>
+        </div>
+
+        <div id="error"></div>
+
+        <div class="footer">
+            <p>⚠️ 警告：门后内容可能甜度过高、废话过多，请脆弱心灵酌情进入。</p>
+            <p>© 情绪宝贝有限公司（并不存在）荣誉出品</p>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 【你的设置区域】 ====================
+        // 1. 设置你的密码（默认是"爱你奶刀乐，明天见"，可修改）
+        const correctPassword = "ainindl";
+        // 2. 【最重要】粘贴你的机器人真实链接（必须从百度千帆AppBuilder获取）
+        const chatbotUrl = "https://appbuilder.baidu.com/s/2m6cpXUI";
+        // ======================================================
+
+        // 符合“已读乱回”风格的错误提示
+        const errorMessages = [
+            "暗号？什么暗号？我忘了……（开始装傻）",
+            "错误。但既然你诚心诚意地输入了，我就大发慈悲地告诉你错了。",
+            "密码不对。不过你可以考虑夸我彩虹好看，说不定我就心软了。",
+            "拒绝访问。理由？今天天气不好，这个理由行吗？",
+            "你输入的可能是‘假密码’。本宝贝只认‘真感情’。",
+            "错了。但没关系，本情感树洞（已读乱回版）依然爱你。"
+        ];
+
+        function checkPassword() {
+            const userInput = document.getElementById("password").value.trim();
+            const errorElement = document.getElementById("error");
+
+            if (userInput === correctPassword) {
+                // 密码正确
+                errorElement.innerHTML = "<span style='color:#4cd964; font-size:1.3em;'>✅ 暗号正确！彩虹通道打开中，准备迎接你的（没什么科技含量的）宝贝……</span>";
+                setTimeout(function() {
+                    window.location.href = chatbotUrl;
+                }, 1800);
+            } else if (userInput === "") {
+                // 输入为空
+                errorElement.innerHTML = "<span style='color:#ffa726;'>📭 输入框空空的，是打算用意念传输暗号吗？</span>";
+            } else {
+                // 密码错误：随机显示一句“已读乱回”式提示
+                const randomIndex = Math.floor(Math.random() * errorMessages.length);
+                errorElement.innerHTML = `<span style="color:#ff6b6b;">❌ ${errorMessages[randomIndex]}</span>`;
+            }
+        }
+
+        // 为输入框绑定回车键事件
+        document.getElementById("password").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+
+        // 页面加载小彩蛋
+        window.onload = function() {
+            console.log("情绪宝贝结界已加载。宗旨：已读乱回，但陪伴是真的（大概）。");
+        };
+    </script>
+</body>
+</html>
